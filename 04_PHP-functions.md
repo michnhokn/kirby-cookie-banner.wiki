@@ -1,0 +1,5 @@
+## isFeatureAllowed()
+
+## getAllowedFeatures()
+
+## clearAllowedFeatures()
