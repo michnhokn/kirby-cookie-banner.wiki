@@ -1,0 +1,1 @@
+If you have suggestions or found an error, please open an [issue](https://github.com/michnhokn/kirby3-cookie-banner/issues/new)
