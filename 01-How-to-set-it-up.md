@@ -12,7 +12,7 @@ If you want to include the required assets for yourself you can just place the s
 <?= css('media/plugins/michnhokn/cookie-banner/cookie-modal.css') ?>
 
 // JavaScript
-<?= js('media/plugins/michnhokn/cookie-banner/cookie-modal.js', ['async' => true, 'defer' => true]) ?>
+<?= js('media/plugins/michnhokn/cookie-banner/cookie-modal.js', ['defer' => true]) ?>
 ```
 
 ## 📝 Setup your features
