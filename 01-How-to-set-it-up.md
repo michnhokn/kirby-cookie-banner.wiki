@@ -1,9 +1,19 @@
 ## 🔧 Prepare your template
 To include the cookie modal the `cookie-modal` snippet must be placed before the closing `</body>` tag.
 ```php
+<?php snippet('cookie-modal', ['assets' => true]) ?>
+```
+If you want to include the required assets for yourself you can just place the snippet without any variables and include the assets on your own.
+```php
 <?php snippet('cookie-modal') ?>
 ```
-ℹ Currently, the required styles are integrated with the snippet. In the future, it should be configurable how the assets should be included.
+```php
+// CSS
+<?= css('media/plugins/michnhokn/cookie-banner/cookie-modal.css') ?>
+
+// JavaScript
+<?= js('media/plugins/michnhokn/cookie-banner/cookie-modal.js', ['async' => true, 'defer' => true]) ?>
+```
 
 ## 📝 Setup your features
 Basically the Feature `Essential` is always included. Further features can be configured as follows in the `config.php` under `site/config/`.
