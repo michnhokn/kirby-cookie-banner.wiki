@@ -16,7 +16,7 @@ If you want to include the required assets for yourself you can just place the s
 ```
 
 ## 📝 Setup your features
-Basically the Feature `Essential` is always included. Further features can be configured as follows in the `config.php` under `site/config/`.
+Basically the Feature `Essential` is always included. Its text can be edited by changing the [language variable](https://github.com/michnhokn/kirby3-cookie-banner/wiki/02-Translate-the-modal#override-or-add-new-languages). Further features can be configured as follows in the `config.php` under `site/config/`. By default you should use language variables as value for the features. If you dont use Kirbys [multi language feature](https://getkirby.com/docs/guide/languages/introduction#enabling-the-multi-lang-feature-in-the-panel) you can just the displayed title in here.
 ```php
 <?php
 // site/config/config.php
@@ -24,8 +24,8 @@ Basically the Feature `Essential` is always included. Further features can be co
 return [
     'michnhokn.cookie-banner' => [
         'features' => [
-            'analytics' => 'Analytics',
-            'mapbox' => 'Mapbox',
+            'analytics' => 'custom.cookie-modal.analytics',
+            'mapbox' => 'custom.cookie-modal.mapbox',
             ...
         ]
     ]
