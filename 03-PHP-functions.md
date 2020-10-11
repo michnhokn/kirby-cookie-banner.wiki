@@ -2,7 +2,14 @@
 Checks if a user allowed given feature.
 ```php
 <?php if (isFeatureAllowed('analytics')): ?>
-    <h1>Analytics allowed</h1>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXXX-X"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-XXXXXXXX-X');
+    </script>
 <?php endif; ?>
 ```
 
