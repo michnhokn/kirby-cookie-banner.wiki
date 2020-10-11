@@ -1,5 +1,5 @@
 ## isFeatureAllowed()
-Checks if a user allowed given feature.
+Checks if a user allowed a feature (e.g. Google Analytics).
 ```php
 <?php if (isFeatureAllowed('analytics')): ?>
     <!-- Global site tag (gtag.js) - Google Analytics -->
