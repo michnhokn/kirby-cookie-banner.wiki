@@ -14,6 +14,9 @@ If you want to include the required assets for yourself you can just place the s
 // JavaScript
 <?= js('media/plugins/michnhokn/cookie-banner/cookie-modal.js', ['defer' => true]) ?>
 ```
+The cookie modal works with a Promise Polyfill also in Internet Explorer (11).
+
+I recommend  [https://github.com/taylorhakes/promise-polyfill](https://github.com/taylorhakes/promise-polyfill)
 
 ## 📝 Setup your features
 Basically the Feature `Essential` is always included. Its text can be edited by changing the [language variable](https://github.com/michnhokn/kirby3-cookie-banner/wiki/02-Translate-the-modal#override-or-add-new-languages). Further features can be configured as follows in the `config.php` under `site/config/`. By default you should use language variables as value for the features. If you dont use Kirbys [multi language feature](https://getkirby.com/docs/guide/languages/introduction#enabling-the-multi-lang-feature-in-the-panel) you can just the displayed title in here.
@@ -33,14 +36,22 @@ return [
 ```
 [Learn more](https://getkirby.com/docs/guide/configuration) about the `config.php`.
 
+You can also setup your features in the template:
+```php
+<?php snippet('cookie-modal', [
+  'assets' => true,
+  'features' => ['mapbox' => 'custom.cookie-modal.mapbox'],
+]) ?>
+```
+In this way, the features can also be edited via the panel.
+
 ## 🔭 Intercept changes to the cookie settings
 Each time a user confirms the cookie settings, the event `cookies:saved` is triggered on the `<body>` tag.
 This event can be intercepted for example as follows:
 ```javascript
-// with umbrellajs.com
-
-u('body').on('cookies:saved', event => {
-    console.log('Saved cookie features:', event.detail);
+const $body = document.querySelector('body');
+$body.addEventListener('cookies:saved', function(event) {
+  console.log('Saved cookie features:', event.detail);
 })
 
 // Example output (array)
@@ -50,9 +61,14 @@ u('body').on('cookies:saved', event => {
 ## ☎ Calling the cookie modal
 To recall the cookie modal to change settings, the modal listens for the event `cookies:update` on the `<body>` tag. For example, clicking on a button can reopen the modal:
 ```html
-// with umbrellajs.com
-
-<button onclick="u('body').trigger('cookies:update')">Edit cookie settings</button>
+<button id="edit-cookie">Edit Cookie Settings</button>
+<script>
+  document.querySelector('#edit-cookie').addEventListener('click', function() {
+    const event = document.createEvent('HTMLEvents');
+    event.initEvent('cookies:update', true, false);
+    document.querySelector('body').dispatchEvent(event);
+  });
+</script>
 ```
 
 ## 💾 How the cookies are stored
