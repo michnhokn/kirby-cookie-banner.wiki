@@ -2,7 +2,7 @@
 Translating the cookie modal is implemented with Kirbys [Custom language variables](https://getkirby.com/docs/guide/languages/custom-language-variables).
 Right now there are six predefined variables which are used: `title`, `text`, `essentialText`, `denyAll`, `acceptAll` and `save`. This plugin currenty provides an english and german [translation](https://github.com/michnhokn/kirby3-cookie-banner/blob/3b5f3ce906e10eabd26f1e1532f2b7becd3963a0/index.php#L11-L28) for these variables.
 
-If you dont use Kirbys language option you can customize the cookie modal texts by changing change the following values in config.php:
+If you dont use Kirbys language option you can customize the cookie modal texts by changing the following values in config.php:
 ```php
 return [
     'michnhokn.cookie-banner.content' => [
