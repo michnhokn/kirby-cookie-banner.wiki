@@ -58,6 +58,9 @@ $body.addEventListener('cookies:saved', function(event) {
 // Saved cookie features: ['essential', 'analytics', 'mapbox']
 ```
 
+If you looking for a better way to load scripts right away, have a look at the PR from @prookie:
+https://github.com/michnhokn/kirby3-cookie-banner/pull/11
+
 ## ☎ Calling the cookie modal
 To recall the cookie modal to change settings, the modal listens for the event `cookies:update` on the `<body>` tag. For example, clicking on a button can reopen the modal:
 ```html
